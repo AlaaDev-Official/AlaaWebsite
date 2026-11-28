@@ -41,9 +41,9 @@
   --hover: rgba(0, 178, 214, 0.09);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { 
-  scroll-behavior: smooth; 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }
 body {
@@ -56,7 +56,6 @@ body {
   transition: background-color .25s, color .25s;
 }
 
-/* grain overlay عشان الصفحة ما تبقى ناعمة زيادة */
 body::after {
   content: '';
   position: fixed;
@@ -71,6 +70,7 @@ body::after {
 ::selection { background: var(--brand); color: #0a0e17; }
 
 a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
 :focus-visible { outline: 2px dashed var(--brand); outline-offset: 3px; border-radius: 8px; }
 
 .wrap { max-width: 34rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
@@ -91,7 +91,7 @@ a { color: inherit; text-decoration: none; }
 /* hero */
 .hero {
   background: var(--brand-grad);
-  border-radius: 22px 22px 30px 22px; /* زوايا مش متساوية عمداً */
+  border-radius: 22px 22px 30px 22px;
   height: 15rem;
   display: flex; align-items: center; justify-content: center; gap: 4.5rem;
   overflow: hidden;
@@ -142,16 +142,47 @@ a { color: inherit; text-decoration: none; }
 
 /* sections */
 .group { margin-top: 1.5rem; }
+.group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .65rem;
+  padding-inline: .25rem;
+}
 .group h2 {
   font-size: .85rem; font-weight: 700; color: var(--muted);
   margin-bottom: .65rem; padding-inline: .25rem;
   display: flex; align-items: center; gap: .5rem;
   text-transform: uppercase; letter-spacing: 1.5px;
 }
+.group-head h2 { margin-bottom: 0; padding-inline: 0; }
 .group h2::before {
   content: '//';
   font-family: var(--mono); color: var(--brand); font-size: .75rem;
 }
+
+.view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .75rem;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--brand);
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .18s, background-color .18s, transform .18s;
+}
+.view-all-btn:hover {
+  border-color: var(--brand);
+  background: var(--hover);
+  transform: translateY(-1px);
+}
+
 .list {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -171,7 +202,7 @@ a { color: inherit; text-decoration: none; }
   width: 2.5rem; height: 2.5rem; flex-shrink: 0;
   border-radius: 9px; display: grid; place-items: center;
   background: var(--hover); color: var(--brand); font-size: 1.1rem;
-  transform: rotate(-3deg); /* ميلان بسيط عشان يبان يدوي */
+  transform: rotate(-3deg);
   transition: transform .18s;
 }
 .row:hover .ico { transform: rotate(3deg) scale(1.06); }
@@ -228,7 +259,7 @@ a { color: inherit; text-decoration: none; }
 /* itch.io cards */
 .itch-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .8rem;
 }
 .itch-card {
@@ -238,10 +269,13 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   transition: transform .18s, border-color .18s, box-shadow .18s;
 }
-.itch-card:nth-child(1) { transform: rotate(-.6deg); }
-.itch-card:nth-child(2) { transform: rotate(.5deg); }
+.itch-card:nth-child(4n+1) { transform: rotate(-.6deg); }
+.itch-card:nth-child(4n+2) { transform: rotate(.5deg); }
+.itch-card:nth-child(4n+3) { transform: rotate(.4deg); }
+.itch-card:nth-child(4n+4) { transform: rotate(-.5deg); }
 .itch-card:hover {
   transform: rotate(0deg) translateY(-4px);
   border-color: var(--brand);
@@ -249,8 +283,8 @@ a { color: inherit; text-decoration: none; }
 }
 .itch-thumb {
   width: 100%;
-  aspect-ratio: 5 / 4;
-  background: #18283a;
+  aspect-ratio: 4 / 3;
+  background: var(--surface2);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -269,41 +303,172 @@ a { color: inherit; text-decoration: none; }
 }
 .itch-badge {
   position: absolute;
-  top: .5rem;
-  inset-inline-end: .5rem;
+  top: .45rem;
+  inset-inline-end: .45rem;
   background: rgba(13, 27, 43, 0.88);
   backdrop-filter: blur(4px);
   color: #fa5c5c;
-  padding: .2rem .55rem;
+  padding: .18rem .48rem;
   border-radius: 7px;
-  font-size: .72rem;
+  font-size: .68rem;
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: .3rem;
+  gap: .25rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   font-family: var(--mono);
 }
 .itch-info {
-  padding: .75rem .8rem .85rem;
+  padding: .65rem .7rem .75rem;
   display: flex;
   flex-direction: column;
-  gap: .2rem;
+  gap: .25rem;
   flex: 1;
 }
 .itch-title {
   font-weight: 800;
-  font-size: .92rem;
+  font-size: .9rem;
   color: var(--text);
-  line-height: 1.3;
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .itch-sub {
-  font-size: .75rem;
+  font-size: .72rem;
   color: var(--muted);
   font-family: var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.itch-cta {
+  margin-top: auto;
+  padding-top: .35rem;
+  font-family: var(--mono);
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--brand);
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+/* Modal for View All Games */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-backdrop.open {
+  display: flex;
+  animation: show .18s ease;
+}
+.modal-card {
+  width: 100%;
+  max-width: 31rem;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.15rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px dashed var(--line);
+  margin-bottom: .9rem;
+}
+.modal-top h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.modal-close {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color .18s, color .18s;
+}
+.modal-close:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.modal-games {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+.modal-game-item {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .65rem;
+  border-radius: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  transition: border-color .18s, transform .18s;
+}
+.modal-game-item:hover {
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+.modal-game-item img {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.modal-game-meta {
+  flex: 1;
+  min-width: 0;
+}
+.modal-game-title {
+  font-weight: 800;
+  font-size: .92rem;
+}
+.modal-game-genre {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--brand);
+}
+.modal-game-desc {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-top: .15rem;
+}
+.modal-foot {
+  margin-top: .95rem;
+  padding-top: .85rem;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  justify-content: center;
+}
+.itch-store-link {
+  width: 100%;
+  justify-content: center;
+  padding: .65rem 1rem;
+  font-size: .84rem;
 }
 
 /* tabs */
@@ -352,7 +517,7 @@ a { color: inherit; text-decoration: none; }
 }
 #about .group h2 { justify-content: center; }
 
-/* status dot في الفوتر */
+/* status dot */
 .status {
   display: inline-flex; align-items: center; gap: .45rem;
   font-family: var(--mono); font-size: .78rem; color: var(--muted);
@@ -383,7 +548,7 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 8px 25px rgba(0,0,0,0.3);
   opacity: 0;
   transition: all .3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  z-index: 100;
+  z-index: 300;
   display: flex;
   align-items: center;
   gap: .5rem;
@@ -409,24 +574,15 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
 @media (max-width: 420px) {
   .hero { height: 12.5rem; gap: 3rem; }
   .eye { width: 2.8rem; height: 3.9rem; }
+  .itch-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .eye { animation: none; }
   .soon .big { animation: none; }
   .status .pulse { animation: none; }
   html { scroll-behavior: auto; }
-}
-.itch-grid {
-    display: flex;
-    flex-direction: row;
-    gap: 16px;
-    width: 100%;
-}
-
-.itch-card {
-    flex: 1;             /* تتوزع البطاقات الثلاث وتأخذ نفس المساحة أفقياً */
-    min-width: 0;        /* مهم جداً لمنع تداخل النصوص داخل الـ flex */
-    box-sizing: border-box;
 }
 </style>
 </head>
@@ -454,7 +610,6 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
     <button class="tab" role="tab" data-tab="about"><i class="fa-solid fa-user"></i><span data-en="About" data-ar="عني">About</span></button>
     <button class="tab" role="tab" data-tab="socials"><i class="fa-solid fa-share-nodes"></i><span data-en="Socials" data-ar="التواصل الاجتماعي">Socials</span></button>
     <button class="tab" role="tab" data-tab="stuff"><i class="fa-solid fa-boxes-stacked"></i><span data-en="Stuff" data-ar="التحميلات">Stuff</span></button>
-    
   </nav>
 
   <main>
@@ -467,7 +622,7 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
             <p class="about-desc" data-en="Content creator and game developer from <span class=hl>egypt</span>." data-ar="صانع محتوى ومطوّر ألعاب من <span class=hl>egypt</span>.">Content creator and game developer from <span class="hl">egypt</span>.</p>
             <div class="stats-row">
               <i class="fa-brands fa-youtube"></i>
-              <span class="stats-text" data-en="8K+ Subscribers" data-ar="8K+ مشترك">8K Subscribers</span>
+              <span class="stats-text" data-en="8K+ Subscribers" data-ar="8K+ مشترك">8K+ Subscribers</span>
             </div>
           </div>
         </div>
@@ -513,7 +668,14 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
     <!-- Stuff -->
     <section class="panel" id="stuff" role="tabpanel">
       <div class="group">
-        <h2 data-en="Games" data-ar="الألعاب">Games</h2>
+        <div class="group-head">
+          <h2 data-en="Games" data-ar="الألعاب">Games</h2>
+          <button type="button" class="view-all-btn" id="view-all-games-btn" aria-haspopup="dialog" aria-controls="games-modal">
+            <i class="fa-solid fa-grid-2"></i>
+            <span data-en="View All" data-ar="عرض الكل">View All</span>
+          </button>
+        </div>
+
         <div class="itch-grid">
           <a class="itch-card" href="https://alaa-dev.itch.io/multislashs" target="_blank" rel="noopener">
             <div class="itch-thumb">
@@ -523,8 +685,10 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
             <div class="itch-info">
               <div class="itch-title">MultiSlash</div>
               <div class="itch-sub" data-en="Multiplayer Game" data-ar="لعبة جماعية">Multiplayer Game</div>
+              <span class="itch-cta"><span data-en="Play" data-ar="لعب">Play</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
             </div>
           </a>
+
           <a class="itch-card" href="https://alaa-dev.itch.io/survive-a-120" target="_blank" rel="noopener">
             <div class="itch-thumb">
               <img src="New Project (11).png" alt="Survive a 120">
@@ -533,8 +697,10 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
             <div class="itch-info">
               <div class="itch-title">Survive a 120</div>
               <div class="itch-sub" data-en="Zombies Game" data-ar="لعبة زومبيز">Zombies Game</div>
+              <span class="itch-cta"><span data-en="Play" data-ar="لعب">Play</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
             </div>
           </a>
+
           <a class="itch-card" href="https://alaa-dev.itch.io/forest-crystal-remake" target="_blank" rel="noopener">
             <div class="itch-thumb">
               <img src="GaeNzs.png" alt="ForestCrystal Remake">
@@ -543,10 +709,24 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
             <div class="itch-info">
               <div class="itch-title">ForestCrystal Remake</div>
               <div class="itch-sub" data-en="2D Platformer" data-ar="لعبة مغامرات 2D">2D Platformer</div>
+              <span class="itch-cta"><span data-en="Play" data-ar="لعب">Play</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </div>
+          </a>
+
+          <a class="itch-card" href="https://alaa-dev.itch.io/the-shortest-time" target="_blank" rel="noopener">
+            <div class="itch-thumb">
+              <img src="2.png" alt="The Shortest Time">
+              <span class="itch-badge"><i class="fa-brands fa-itch-io"></i> itch.io</span>
+            </div>
+            <div class="itch-info">
+              <div class="itch-title">The Shortest Time</div>
+              <div class="itch-sub" data-en="Time Challenge" data-ar="تحدي الوقت">Time Challenge</div>
+              <span class="itch-cta"><span data-en="Play" data-ar="لعب">Play</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
             </div>
           </a>
         </div>
       </div>
+
       <div class="group">
         <h2 data-en="Files" data-ar="الملفات">Files</h2>
         <div class="list">
@@ -583,6 +763,70 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
   </footer>
 </div>
 
+<!-- View All Games Modal -->
+<div class="modal-backdrop" id="games-modal" role="dialog" aria-modal="true" aria-labelledby="games-modal-title">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3 id="games-modal-title">
+        <i class="fa-solid fa-gamepad" style="color: var(--brand);"></i>
+        <span data-en="All Games" data-ar="جميع الألعاب">All Games</span>
+      </h3>
+      <button type="button" class="modal-close" id="close-games-modal" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-games">
+      <a class="modal-game-item" href="https://alaa-dev.itch.io/multislashs" target="_blank" rel="noopener">
+        <img src="a.png" alt="MultiSlash">
+        <div class="modal-game-meta">
+          <div class="modal-game-title">MultiSlash</div>
+          <div class="modal-game-genre" data-en="Multiplayer · 2D Action" data-ar="جماعية · أكشن 2D">Multiplayer · 2D Action</div>
+          <div class="modal-game-desc" data-en="Fast-paced multiplayer sword and shield duels." data-ar="مواجهات سريعة بالسيف والدرع في طور جماعي.">Fast-paced multiplayer sword and shield duels.</div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square go"></i>
+      </a>
+
+      <a class="modal-game-item" href="https://alaa-dev.itch.io/survive-a-120" target="_blank" rel="noopener">
+        <img src="New Project (11).png" alt="Survive a 120">
+        <div class="modal-game-meta">
+          <div class="modal-game-title">Survive a 120</div>
+          <div class="modal-game-genre" data-en="3D FPS · Zombies" data-ar="منظور أول 3D · زومبيز">3D FPS · Zombies</div>
+          <div class="modal-game-desc" data-en="Survive the countdown against waves of zombies." data-ar="اصمد حتى انتهاء العد التنازلي أمام موجات الزومبي.">Survive the countdown against waves of zombies.</div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square go"></i>
+      </a>
+
+      <a class="modal-game-item" href="https://alaa-dev.itch.io/forest-crystal-remake" target="_blank" rel="noopener">
+        <img src="GaeNzs.png" alt="ForestCrystal Remake">
+        <div class="modal-game-meta">
+          <div class="modal-game-title">ForestCrystal Remake</div>
+          <div class="modal-game-genre" data-en="2D Platformer" data-ar="منصات 2D">2D Platformer</div>
+          <div class="modal-game-desc" data-en="Remade forest adventure with platforming challenges." data-ar="إعادة تطوير لمغامرة الغابة وتحديات المنصات.">Remade forest adventure with platforming challenges.</div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square go"></i>
+      </a>
+
+      <a class="modal-game-item" href="https://alaa-dev.itch.io/the-shortest-time" target="_blank" rel="noopener">
+        <img src="2.png" alt="The Shortest Time">
+        <div class="modal-game-meta">
+          <div class="modal-game-title">The Shortest Time</div>
+          <div class="modal-game-genre" data-en="Speed & Time" data-ar="سرعة ووقت">Speed & Time</div>
+          <div class="modal-game-desc" data-en="Beat the clock and finish in the shortest time possible." data-ar="تغلب على الوقت وأنهِ التحدي في أقصر وقت ممكن.">Beat the clock and finish in the shortest time possible.</div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square go"></i>
+      </a>
+    </div>
+
+    <div class="modal-foot">
+      <a class="view-all-btn itch-store-link" href="https://alaa-dev.itch.io" target="_blank" rel="noopener">
+        <i class="fa-brands fa-itch-io"></i>
+        <span data-en="Open Full itch.io Profile" data-ar="فتح صفحة itch.io الكاملة">Open Full itch.io Profile</span>
+      </a>
+    </div>
+  </div>
+</div>
+
 <div id="toast"><i class="fa-solid fa-check"></i> <span id="toast-txt">Copied!</span></div>
 
 <script>
@@ -602,7 +846,7 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
     });
   }
 
-  // Tabs without automatic hash jumping to prevent vertical scroll jump
+  // Tabs without automatic hash jumping
   const tabs = document.querySelectorAll('.tab');
   const panels = document.querySelectorAll('.panel');
   function showTab(id, push) {
@@ -640,6 +884,27 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
     });
   };
 
+  // View All Games Modal
+  const gamesModal = document.getElementById('games-modal');
+  const openGamesBtn = document.getElementById('view-all-games-btn');
+  const closeGamesBtn = document.getElementById('close-games-modal');
+
+  function setGamesModal(open) {
+    gamesModal.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  openGamesBtn.onclick = () => setGamesModal(true);
+  closeGamesBtn.onclick = () => setGamesModal(false);
+  gamesModal.onclick = (e) => {
+    if (e.target === gamesModal) setGamesModal(false);
+  };
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && gamesModal.classList.contains('open')) {
+      setGamesModal(false);
+    }
+  });
+
   // Email Copy Feature
   const emailRow = document.getElementById('email-row');
   const toast = document.getElementById('toast');
@@ -660,5 +925,5 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
 
 <script async src="https://edge.liteads.dpdns.org/liteads.js"></script>
 <ins class="liteads" data-unit="9"></ins>
-  
+
 </html>
