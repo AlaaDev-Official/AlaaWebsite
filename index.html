@@ -244,6 +244,12 @@ button { font-family: inherit; }
   width: fit-content;
   margin: 0 auto;
   transform: rotate(-.5deg);
+  transition: border-color .18s, background-color .18s, transform .18s;
+}
+.stats-row:hover {
+  border-color: #ff4d4d;
+  background: var(--hover);
+  transform: rotate(0deg) translateY(-2px);
 }
 .stats-row i {
   color: #ff4d4d;
@@ -620,10 +626,10 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
         <div class="list">
           <div class="about-box">
             <p class="about-desc" data-en="Content creator and game developer from <span class=hl>egypt</span>." data-ar="صانع محتوى ومطوّر ألعاب من <span class=hl>egypt</span>.">Content creator and game developer from <span class="hl">egypt</span>.</p>
-            <div class="stats-row">
+            <a class="stats-row" href="https://youtube.com/@alaa-dev" target="_blank" rel="noopener">
               <i class="fa-brands fa-youtube"></i>
               <span class="stats-text" data-en="8K+ Subscribers" data-ar="8K+ مشترك">8K+ Subscribers</span>
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -915,15 +921,12 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
     navigator.clipboard.writeText(email).then(() => {
       toastTxt.textContent = lang === 'ar' ? 'تم نسخ البريد الإلكتروني!' : 'Email copied!';
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2500);
+      setTimeout(() => toast.classList.remove('show'), 2200);
     });
   };
 
+  // Current year
   document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>
-
-<script async src="https://edge.liteads.dpdns.org/liteads.js"></script>
-<ins class="liteads" data-unit="9"></ins>
-
 </html>
