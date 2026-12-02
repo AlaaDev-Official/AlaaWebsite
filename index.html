@@ -667,6 +667,11 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
             <span class="txt"><div class="name">Discord</div><div class="sub" data-en="Developers & designers community" data-ar="مجتمع المطورين والمصممين">Developers & designers community</div></span>
             <i class="fa-solid fa-arrow-up-right-from-square go"></i>
           </a>
+          <a class="row it" href="https://alaa-dev.itch.io" target="_blank" rel="noopener">
+            <span class="ico"><i class="fa-brands fa-itch-io"></i></span>
+            <span class="txt"><div class="name">itch.io</div><div class="sub" data-en="My games & projects page" data-ar="صفحة ألعابي ومشاريعي">My games & projects page</div></span>
+            <i class="fa-solid fa-arrow-up-right-from-square go"></i>
+          </a>
         </div>
       </div>
     </section>
@@ -915,17 +920,18 @@ footer .sig { font-family: var(--mono); font-size: .75rem; opacity: .7; }
   const emailRow = document.getElementById('email-row');
   const toast = document.getElementById('toast');
   const toastTxt = document.getElementById('toast-txt');
+  let toastTimer;
 
   emailRow.onclick = () => {
-    const email = document.getElementById('email-text').textContent;
-    navigator.clipboard.writeText(email).then(() => {
-      toastTxt.textContent = lang === 'ar' ? 'تم نسخ البريد الإلكتروني!' : 'Email copied!';
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
-    });
+    const email = document.getElementById('email-text').textContent.trim();
+    navigator.clipboard?.writeText(email).catch(() => {});
+    toastTxt.textContent = lang === 'ar' ? 'تم نسخ البريد الإلكتروني!' : 'Copied!';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
   };
 
-  // Current year
+  // Footer Year
   document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>
